@@ -1,0 +1,251 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Empleado.master.cs" Inherits="ANAVI.Empleado" %>
+
+<!DOCTYPE html>
+
+<html>
+
+   <head runat="server">
+
+      <meta http-equiv="Content-Type" content="text/html; charset=uft-8, width=device-width, initial-scale=1, shrink-to-fit=no" />
+       <%--utf-8   charset=iso-8859-1--%>
+      <title>ANAVI - Eventos Corporativos</title>
+
+      <link rel="stylesheet" href="Content/bootstrap.min.css" />
+      <link href="Content/bootstrap.min.css" rel="stylesheet" />
+      <link href="Content/sweetalert.css" rel="stylesheet" />
+      <link rel="icon" href="Images/AnaviLogoM.png" />
+
+      <asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>
+
+   </head>
+
+   <body>
+
+      <form id="frmPrincipal" runat="server" style="background-color: #f5f3f0; min-height:700px;">
+          
+         <div class="container-fluid">
+            <%--Encabezado--%>
+            <div class="row justify-content-between" style="background-color: #ffffff ;padding-top:6px;">
+               <div class="col-12 col-sm-auto justify-content-center">
+                  <div class="row">
+                     <%--Firma de Marca--%>
+                     <div class="col justify-content-center">
+                        <div class="row justify-content-center">
+                           <div class="col-auto d-block d-sm-none" style="padding-right: 0px; padding-top: 0px;">
+                               <nav class="navbar navbar-light" style="padding-top: 0px;">
+                                 <button class="navbar-toggler d-block d-sm-none" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                                    <span class="navbar-toggler-icon"></span>
+                                 </button>
+                              </nav>  
+                          </div>
+                           <div class="col-auto" style="padding-right: 0px;">
+                              <asp:ImageButton Style="padding-right: 0px;" ID="ibtnAnaviLogo" runat="server" src="Images/AnaviLogoM.png" Height="40" Width="40" OnClick="ibtnLogoAnavi_Click" />
+                           </div>
+                           <div class="col-auto align-self-start" style="padding-left:4px;">
+                              <asp:Label ID="lblAnaviEventos" Style="padding-left: 0px; margin-left: 0px;" runat="server" Text="Anavi Eventos" Font-Bold="True" Font-Size="XX-Large" Font-Names="Arial Pro Condensed ExtraBold" ForeColor="#360ead" ></asp:Label>
+                           </div> 
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               <div class="col-12 col-sm-auto">
+                  <div class="row align-content-end">
+                     <%--Sesión--%>
+                     <div class="col-12 col-sm-auto">
+                        <div class="row justify-content-center">
+                           <div class="col-auto align-self-center" style="padding-right: 0px;">
+                              <asp:ImageButton ID="ibtnCerrarSesion" CausesValidation="false" runat="server" Style="padding-right: 0px;" src="Images/CerrarSesion.png" Height="23" Width="23" OnClick="btnCerrarSesion_Click" />
+                           </div>
+                           <div class="col-auto align-self-center" style="padding-left: 0px; vertical-align: middle; text-align: center">
+                               <asp:Button ID="btnSesion" runat="server" CausesValidation="false" Style="padding-left: 4px;" ForeColor="#666666" Text="Cerrar Sesión" OnClick="btnCerrarSesion_Click" class="btn btn-link" />
+                           </div> 
+                        </div>
+                     </div>
+                     <%--Idioma--%>
+                     <div class="col-12 col-sm-auto">
+                        <div class="row justify-content-center">
+                           <div class="col-auto align-self-center" style="padding-right: 0px; margin-bottom: 9px;">
+                              <asp:Image ID="imgIdioma" runat="server" Style="padding-right: 0px;" src="Images/Idioma.png" Height="19" Width="19" Text="Anavi Eventos" Font-Bold="True" Font-Size="XX-Large" Font-Names="Mistral" ForeColor="#360ead" />
+                           </div>
+                           <div class="col-auto align-self-center" style="padding-left: 0px; text-align: start">
+                              <asp:DropDownList ID="ddlIdioma" runat="server" class="btn btn-link" Style="padding-left: 0px;" ForeColor="#666666" AutoPostBack="True" OnSelectedIndexChanged="ddlIdioma_SelectedIndexChanged"></asp:DropDownList>
+                           </div>  
+                         </div>
+                     </div>
+                     <%--Ayuda--%>
+                     <div class="col-12 col-sm-auto">
+                        <div class="row justify-content-center">
+                           <div class="col-auto align-self-center" style="padding-right: 0px;">
+                              <asp:ImageButton ID="ibtnyuda" runat="server" Style="padding-right: 0px;" src="Images/Ayuda.png" Height="19" Width="19"  />
+                           </div>
+                           <div class="col-auto align-self-center" style="padding-left: 0px; vertical-align: middle; text-align: center">
+                              <asp:LinkButton ID="lbtnAyuda" runat="server" Style="padding-left: 4px;" ForeColor="#666666" Text="Ayuda" class="btn btn-link" />
+                           </div> 
+                         </div>
+                     </div>
+                  </div>
+               </div>               
+            </div>
+         </div>
+
+         <nav class="navbar navbar-light" style="padding-top: 0px; padding-bottom: 0px; background-color: #666666">          
+            <div class="collapse navbar-collapse d-none d-sm-flex align-items-center justify-content-between" id="navbarSupportedContent" style="background-color: #666666;">
+
+                <!-- Grupo izquierdo -->
+                <ul class="nav d-flex align-items-center" style="background-color:#666666; margin:0;">
+                  <li class="nav-item" style="background-color:#666666; padding-top:0px;">
+                    <asp:Label ID="lblNombreUsuarioMenu" CssClass="nav" runat="server" ForeColor="#ffffff" Font-Size="Larger" Font-Bold="true" Text="Usuario"></asp:Label>
+                  </li>
+                </ul>
+                <ul class="nav d-flex align-items-center flex-row" style="background-color:#666666; margin:0;">
+                    <asp:Panel ID="pnlEventos" runat="server">
+                       <li class="nav-item">
+                          <asp:Image style="padding-left:15px" ID="imgEventos" runat="server" ForeColor="#ffffff" ImageUrl="~/Images/CalendarioMenuPrincipal.png" Height="20px" Width="36px" />   
+                          <asp:HyperLink style="padding-left:0px" class="nav-link" ForeColor="#ffffff" ID="hlEventos" runat="server" Text="Eventos" NavigateUrl="MisEventosOrganizador.aspx" CssClass="nav-link d-inline-block"></asp:HyperLink>
+                       </li>                    
+                    </asp:Panel>                    
+                    <asp:Panel ID="pnlClientes" runat="server">  
+                       <li class="nav-item">
+                          <asp:Image style="padding-left:15px" ID="imgClientesMenu" runat="server" ForeColor="#ffffff" ImageUrl="~/Images/ClientesMenu.png" Height="19px" Width="35px" />   
+                          <asp:HyperLink style="padding-left:0px" class="nav-link" ForeColor="#ffffff" ID="hlClientes" runat="server" Text="Clientes" NavigateUrl="ClientesOrganizador.aspx" CssClass="nav-link d-inline-block"></asp:HyperLink>
+                       </li>
+                    </asp:Panel>
+                    <li class="nav-item" style="background-color:#666666;">
+                       <asp:Image style="padding-left:15px" ID="imgMiReputacoinMenu" runat="server" ForeColor="#ffffff" ImageUrl="~/Images/MiReputacionMenu.png" Height="20px" Width="36px" />   
+                       <asp:HyperLink style="padding-left:0px" class="nav-link" ForeColor="White" ID="hlMiReputacion" runat="server" Text="Mi reputación" NavigateUrl="MiReputacionOrganizador.aspx" CssClass="nav-link d-inline-block" ></asp:HyperLink>   
+                    </li>
+                    <asp:Panel ID="pnlSistema" runat="server">
+                       <li class="nav-item dropdown" style="background-color: #666666">
+                          <asp:Image style="padding-left:15px" ID="imgSistema" runat="server" ForeColor="#ffffff" ImageUrl="~/Images/SistemaMenu.png" Height="20px" Width="36px" />   
+                          <a class="nav-link dropdown-toggle d-inline-block" style="padding-left:0px; color: #ffffff; background-color: #666666" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">
+                              <asp:Label ID="lblSistema" runat="server" Text="Sistema"></asp:Label>
+                          </a>
+                          <div class="dropdown-menu" style="background-color: #666666; white-space: nowrap;">
+                             <asp:Panel ID="pnlGestionDePermisos" runat="server">
+                                <a class="dropdown-item" style="background-color: #666666">
+                                   <asp:HyperLink ID="hlGestionDePermisos" runat="server" ForeColor="#ffffff" Text="Gestión de Permisos" Style="margin: 12px; background-color: #666666" NavigateUrl="AdministracionDePerfilesDeUsuarios.aspx"></asp:HyperLink>
+                                </a>
+                             </asp:Panel>
+                             <asp:Panel ID="pnlBackUpRestore" runat="server">
+                                <a class="dropdown-item" style="background-color: #666666">
+                                   <asp:HyperLink ID="hlBackUpRestore" runat="server" ForeColor="#ffffff" Text="Backup-Restore" Style="margin: 12px" NavigateUrl="BackUpRestore.aspx"></asp:HyperLink>
+                                </a>
+                             </asp:Panel>
+                             <asp:Panel ID="pnlIntegridad" runat="server">   
+                                <a class="dropdown-item" style="background-color: #666666">
+                                   <asp:HyperLink ID="hlIntegridad" runat="server" ForeColor="#ffffff" Text="Forzar Integridad" Style="margin: 12px" NavigateUrl="Integridad.aspx"></asp:HyperLink>
+                                </a>
+                             </asp:Panel>
+                             <asp:Panel ID="pnlBitacora" runat="server">   
+                                <a class="dropdown-item" style="background-color: #666666">
+                                   <asp:HyperLink ID="hlBitacora" runat="server" ForeColor="#ffffff" Text="Bitacora" Style="margin: 12px" NavigateUrl="Bitacora.aspx"></asp:HyperLink>
+                                </a>
+                             </asp:Panel>
+                             <asp:Panel ID="pnlIdioma" runat="server">   
+                                <a class="dropdown-item" style="background-color: #666666">
+                                   <asp:HyperLink ID="hlIdioma" runat="server" ForeColor="#ffffff" Text="Idiomas" Style="margin: 12px" NavigateUrl="Idioma.aspx"></asp:HyperLink>
+                                </a>
+                             </asp:Panel>
+                          </div>                          
+                       </li>
+                    </asp:Panel>
+                    <li class="nav-item" style="background-color:#666666">                        
+                       <asp:Image style="padding-left:15px" ID="imgCambiarContrasenamenu" runat="server" ForeColor="#ffffff" ImageUrl="~/Images/CambiarContraseñaMenu.png" Height="21px" Width="35px" />   
+                       <asp:HyperLink style="padding-left:0px" class="nav-link" ForeColor="#ffffff" ID="hlCambiarPassword" runat="server" Text="Cambiar contraseña" NavigateUrl="CambiarPassword.aspx" CssClass="nav-link d-inline-block"></asp:HyperLink>
+                    </li>
+                    <asp:Panel ID="pnlInformes" runat="server">
+                       <li class="nav-item dropdown">
+                          <asp:Image style="padding-left:15px" ID="imgInformesMenu" runat="server" ForeColor="#ffffff" ImageUrl="~/Images/InformesMenu.png" Height="20px" Width="36px" />   
+                          <a class="nav-link dropdown-toggle d-inline-block" style="padding-left:0px; color: #ffffff; background-color: #666666" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">
+                              <asp:Label ID="lblInformes" runat="server" Text="Sistema"></asp:Label>
+                          </a>
+                          <div class="dropdown-menu dropdown-menu-right" style="background-color: #666666; white-space: nowrap;">
+                          <asp:Panel ID="pnlResumenPorOrganizador" runat="server">
+                             <a class="dropdown-item" style="background-color: #666666">
+                                <asp:HyperLink ID="hlResumenPorOrganizador" runat="server" ForeColor="White" Text="Resúmen por Organizador" Style="margin: 12px" NavigateUrl="ResumenPorOrganizador.aspx"></asp:HyperLink>
+                             </a>
+                          </asp:Panel>
+                          <asp:Panel ID="pnlResumenPorServicio" runat="server">
+                             <a class="dropdown-item" style="background-color: #666666">
+                                <asp:HyperLink ID="hlResumenPorServicio" runat="server" ForeColor="#ffffff" Text="Resúmen por Servicio" Style="margin: 12px" NavigateUrl="ResumenPorServicio.aspx"></asp:HyperLink>
+                             </a>
+                          </asp:Panel>
+                        </div>                       
+                       </li>
+                    </asp:Panel>                    
+                </ul>
+            </div>
+         </nav>
+
+         <asp:ContentPlaceHolder ID="cph" runat="server">
+         </asp:ContentPlaceHolder>
+
+         <%--Pie de página--%>
+         <div class="container-fluid">
+            <div class="row align-content-center" style="background-color: #ffffff" >
+            <div class="col">
+               <div class="container-fluid" style="height: auto; width: auto">
+                  <div class="row align-content-center" style="padding-top:25px; padding-bottom:25px">
+                     <div class="col text-center">
+                        <asp:Image Style="padding-right: 0px;" ID="imgAtencionAlCliente" runat="server" src="Images/AtencionAlCliente.png" Height="21" Width="21" Text="Anavi Eventos" Font-Bold="True" Font-Size="XX-Large" Font-Names="Mistral" ForeColor="#360ead" />
+                        <asp:Label ID="lblAtencionAlCliente" runat="server" Text="Atención al cliente: " ForeColor="#666666"></asp:Label>
+                        <asp:Label ID="lblTelefonoDeContacto" runat="server" Text="0810.810.9999" ForeColor="#666666" Font-Bold="true"></asp:Label>
+                     </div>
+                     <div class="col text-center">
+                        <asp:Label ID="lblHorarios" runat="server" Text="Lunes a viernes de 10 a 20hs." ForeColor="#666666"></asp:Label>
+                     </div>
+                     <div class="col text-center">
+                        <asp:Label ID="lblHorarios2" runat="server" Text="Sábados de 9 a 15hs." ForeColor="#666666"></asp:Label>
+                     </div>
+                  </div>
+                  <div class="row align-content-center" style="padding-top:25px; padding-bottom:25px">
+                     <div class="col text-center">
+                        <asp:ImageButton ID="ibtnInstagram" runat="server" Style="margin-right: 12px;" src="Images/Instagram.png" Height="25" Width="27" PostBackUrl="https://www.instagram.com/" />
+                        <asp:ImageButton ID="ibtnFacebook" runat="server" Style="margin-right: 12px;" src="Images/Facebook.png" Height="25" Width="27" PostBackUrl="https://www.facebook.com/" />
+                        <asp:ImageButton ID="ibtnTwitter" runat="server" Style="margin-right: 12px;" src="Images/Twitter.png" Height="24" Width="26" PostBackUrl="https://twitter.com/"/>
+                        <asp:ImageButton ID="ibtnYoutube" runat="server" Style="margin-right: 12px;" src="Images/Youtube.png" Height="26" Width="28" PostBackUrl="https://www.youtube.com/"/>                               
+                     </div>
+                  </div>
+                  <hr />
+                  <div class="row justify-content-center"" style="padding-top:25px; padding-bottom:25px">
+                     <div class="col-5 text-center">
+                        <asp:HyperLink ID="lnkDefensaDelConsumidor" runat="server" NavigateUrl="https://www.argentina.gob.ar/produccion/defensadelconsumidor/formulario" ForeColor="#666666" Text="2022, Anavi.com.ar SA . Todos los derechos reservados. Legajo EVT 14362 - Disp. 0599/2000. Dirección Nacional de Defensa del Consumidor - Defensa de las y los Consumidores. Para reclamos ingrese aquí - Dirección General de Defensa y Protección al Consumidor - Información sobre derecho de arrepentimiento" Font-Size="Small"></asp:HyperLink>
+                     </div>
+                     <div class="col-5 text-center">
+                        <asp:Label ID="lblDerechosDelTitular" runat="server" ForeColor="#666666" Text="El titular de los datos personales tiene la facultad de ejercer el derecho de acceso a los mismos en forma gratuita a intervalos no inferiores a seis meses, salvo que se acredite un interés legítimo al efecto conforme lo establecido en el artículo 14, inciso 3 de la Ley Nº 25.326. La AGENCIA DE ACCESO A LA INFORMACIÓN PÚBLICA, Organo de Control de la Ley Nº 25.326, tiene la atribución de atender las denuncias y reclamos que se interpongan con relación al incumplimiento de las normas sobre protección de datos personales. De acuerdo a la ley 24.240, se encuentra a su disposición un ejemplar del modelo de contrato que propone la empresa a suscribir al momento de la contratación." Font-Size="Small"></asp:Label>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+            <div class="row align-content-center" style="background-color: #f5f3f0; height:40px;">
+            <div class="col">
+               <div class="container-fluid" style="background-color: #f5f3f0; height: auto; width: auto">
+               </div>
+            </div>
+         </div>
+         </div>
+
+         <script src="Scripts/jquery-3.3.1.slim.min.js"></script>
+         <script src="Scripts/umd/popper.min.js"></script>
+         <script src="Scripts/bootstrap.min.js"></script>
+         <script src="Scripts/sweetalert.min.js" type="text/javascript"></script>
+
+         <script>
+
+            $(function () {
+                $('[data-toggle="popover"]').popover({
+                    html: true,
+                    content: function () {
+                        return $('#popover-content').html();
+                    }
+                });
+            });
+
+        </script>
+
+      </form>
+
+   </body>
+
+</html>

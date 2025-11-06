@@ -1,0 +1,33 @@
+﻿body {
+  
+}
+
+.numberCircleCurrent {
+    border-radius: 50%;
+    width: 21px;
+    height: 21px;
+    background: #360ead;
+    color: #360ead;
+    display: inline-block;
+    text-align:center;
+}
+
+.numberCircleSelected {
+    border-radius: 50%;
+    width: 21px;
+    height: 21px;
+    background: #360ead;
+    color: #360ead;
+    display: inline-block;
+    text-align: center;
+}
+
+.numberCircleUnSelected {
+    border-radius: 50%;
+    width: 21px;
+    height: 21px;
+    background: #f5f3f0;
+    border: 1px solid #360ead ;
+    display: inline-block;
+    text-align: center;
+}
